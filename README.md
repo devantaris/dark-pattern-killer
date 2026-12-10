@@ -64,3 +64,10 @@ node --test
 
 Requires Node 18+ (developed on Node 24). No dependencies.
 
+## Limitations
+
+- **Heuristic.** Word lists and layout rules, not understanding. Expect some false positives (a genuine clearance sale) and misses (novel wording, images of text, canvas UIs).
+- **English only.** The phrase lists are English.
+- **Client-side only.** It can't see server-side tricks: real price changes, dynamic pricing, fees added after you leave the page, or whether a "3 left" claim is true.
+- Shadow DOM and cross-origin iframes are not scanned.
+- Restyling and revealing are best-effort; unusual page CSS can still win.
