@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Dark Pattern Killer",
+  "version": "0.1.0",
+  "description": "Detects manipulative UI (dark patterns) on any page, defuses them and scores the page. Runs fully offline.",
+  "action": {
+    "default_title": "Dark Pattern Killer",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/detector.js", "content.js"],
+      "css": ["src/overlay.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
