@@ -23,3 +23,27 @@ Grades: 0-14 **Honest**, 15-39 **Pushy**, 40-69 **Manipulative**, 70-100 **Preda
 
 **Defuse mode** (reversible, toggle on/off): freezes fake timers and strikes them through, unticks pre-checked opt-ins, reveals hidden cancel links, restyles tiny or faint decline links to match the accept button, rewrites confirmshaming to "No thanks", flags hidden fees, dismisses nag overlays and tags sneaked items "You didn't add this". Each defused element gets a small badge; hover or focus it for the explanation. A throttled `MutationObserver` catches timers and popups that appear later.
 
+## Project layout
+
+```
+manifest.json        Chrome MV3 manifest
+content.js           content script glue (storage toggle, messaging)
+background.js        service worker: sets the toolbar badge to the score
+popup.html/.js       score, grade, findings by category, Defuse toggle
+src/detector.js      the engine (global DarkPatternKiller + module.exports)
+src/overlay.css      badges and defuse styling
+demo/index.html      fictional shop "Mossmere" with 11 patterns + in-page demo switch
+test/*.test.js       node --test suite for the pure classifiers
+```
+
+`src/detector.js` is a plain classic script. The pure functions (`isConfirmshaming`, `isScarcity`, `isUrgency`, `isDoubleNegative`, `isHiddenFee`, `contrastRatio`, `computeScore`, ...) need no DOM. The DOM layer is `scan()`, `start({ defuse, onUpdate })`, `setDefuse(bool)`, `restore()`, `stop()` and `getReport()`.
+
+## Load the extension
+
+1. Open `chrome://extensions`.
+2. Turn on **Developer mode** (top right).
+3. Click **Load unpacked** and select this folder (the one containing `manifest.json`).
+4. Visit any page. The toolbar badge shows the score; click the icon for details and the Defuse switch.
+
+No icons are bundled, so Chrome shows a default letter icon.
+
