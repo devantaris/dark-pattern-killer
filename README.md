@@ -47,3 +47,20 @@ test/*.test.js       node --test suite for the pure classifiers
 
 No icons are bundled, so Chrome shows a default letter icon.
 
+## Open the demo
+
+```
+cd dark-pattern-killer
+python -m http.server 8741
+```
+
+Then open http://127.0.0.1:8741/demo/ and flip **Reveal the tricks** (bottom right). The demo loads `../src/detector.js` and `../src/overlay.css` directly, so it works without the extension. Switching off restores the page exactly. Running the extension on the demo too would apply its own defusing; disable one of them for a clean view.
+
+## Run the tests
+
+```
+node --test
+```
+
+Requires Node 18+ (developed on Node 24). No dependencies.
+
