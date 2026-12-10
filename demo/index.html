@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mossmere - Slow-made kitchen goods</title>
+<link rel="stylesheet" href="../src/overlay.css">
+<style>
+  :root {
+    --cream: #f6f2ea; --paper: #fffdf8; --ink: #1f2a24; --ink-soft: #4b564f; --line: #e4ddd0;
+    --clay: #c4623a; --clay-soft: #f3e1d6; --moss: #4f6b4f; --muted: #7c857f;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font-size: 15px; line-height: 1.55; }
+  body.modal-open { overflow: hidden; }
+  a { color: inherit; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 28px; }
+  .promo { background: var(--ink); color: #f3efe6; font-size: 14px; text-align: center; padding: 9px 16px; }
+  .promo strong { color: #f0b896; }
+  .countdown { font-variant-numeric: tabular-nums; font-weight: 700; background: rgba(255,255,255,.1); padding: 2px 8px; border-radius: 6px; margin-left: 4px; }
+  header.site { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+  header.site .wrap { display: flex; align-items: center; height: 68px; gap: 40px; }
+  .logo { font-weight: 800; font-size: 22px; letter-spacing: -.02em; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo svg { width: 28px; height: 28px; }
+  nav.main { display: flex; gap: 26px; font-size: 14.5px; color: var(--ink-soft); }
+  nav.main a { text-decoration: none; }
+  nav.main a:hover { color: var(--ink); }
+  .head-right { margin-left: auto; display: flex; gap: 18px; align-items: center; font-size: 14.5px; }
+  .basket-pill { background: var(--ink); color: #fff; border-radius: 99px; padding: 7px 14px; text-decoration: none; font-weight: 600; }
+
+  .product { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; padding: 44px 0 56px; }
+  .gallery { background: linear-gradient(160deg, #efe4d2, #e4d3bb 60%, #d9c4a6); border-radius: 22px; aspect-ratio: 1 / 1; position: relative; display: grid; place-items: center; overflow: hidden; }
+  .gallery svg { width: 72%; height: auto; filter: drop-shadow(0 24px 30px rgba(70,45,20,.22)); }
+  .tag-sale { position: absolute; top: 18px; left: 18px; background: var(--clay); color: #fff; font-weight: 700; font-size: 13px; padding: 5px 11px; border-radius: 99px; }
+  .thumbs { display: flex; gap: 10px; margin-top: 12px; }
+  .thumbs span { width: 64px; height: 64px; border-radius: 12px; background: linear-gradient(160deg,#eadcc6,#d8c2a2); border: 2px solid transparent; }
+  .thumbs span:first-child { border-color: var(--ink); }
+  .crumbs { color: var(--muted); font-size: 13.5px; }
+  h1 { font-size: 38px; line-height: 1.1; letter-spacing: -.02em; margin: 8px 0 10px; }
+  .rating { color: var(--ink-soft); font-size: 14px; }
+  .rating b { color: #c08a1e; letter-spacing: 2px; }
+  .price { display: flex; align-items: baseline; gap: 12px; margin: 18px 0 6px; }
+  .price .now { font-size: 30px; font-weight: 700; }
+  .price s { color: var(--muted); font-size: 18px; }
+  .price .save { color: var(--clay); font-weight: 700; font-size: 14px; }
+  .signals { display: grid; gap: 6px; margin: 14px 0 18px; font-size: 14px; }
+  .stock { color: #b0402a; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .stock::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #d4553a; box-shadow: 0 0 0 4px rgba(212,85,58,.16); }
+  .viewers, .bought { color: var(--ink-soft); }
+  .swatches { display: flex; gap: 10px; align-items: center; margin: 6px 0; }
+  .swatches i { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--paper); box-shadow: 0 0 0 1px var(--line); }
+  .note { color: var(--muted); font-size: 13.5px; }
+  .buy { display: flex; gap: 12px; margin: 20px 0 12px; }
+  .qty { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+  .qty button { all: unset; width: 38px; text-align: center; cursor: pointer; font-size: 18px; }
+  .qty span { width: 28px; text-align: center; font-weight: 600; }
+  .btn { border: 0; cursor: pointer; font: 600 15px/1 inherit; font-family: inherit; border-radius: 12px; padding: 16px 22px; }
+  .btn-primary { background: var(--ink); color: #fff; flex: 1; }
+  .btn-primary:hover { background: #2c3a32; }
+  .hurry { color: var(--clay); font-weight: 600; font-size: 14px; }
+  .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; font-size: 13.5px; color: var(--ink-soft); }
+  .perks div { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+
+  .club { background: var(--moss); color: #f4f1ea; border-radius: 22px; padding: 34px 38px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 30px; align-items: center; margin-bottom: 56px; }
+  .club h2 { margin: 0 0 6px; font-size: 28px; letter-spacing: -.01em; }
+  .club p { margin: 0; color: #dfe6dc; }
+  .club .btn { background: #f4f1ea; color: var(--ink); }
+  .club p.fineprint { font-size: 10.5px; color: #b9c6b6; margin-top: 12px; line-height: 1.4; }
+  .cart-item > .dpk-badge { grid-column: 2; justify-self: start; margin: -6px 0 0 !important; }
+
+  .section-title { font-size: 26px; letter-spacing: -.01em; margin: 0 0 18px; }
+  .checkout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; margin-bottom: 70px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; }
+  .reserve { font-size: 13.5px; color: var(--ink-soft); background: var(--clay-soft); border-radius: 10px; padding: 8px 12px; margin-bottom: 14px; }
+  .reserve b { font-variant-numeric: tabular-nums; }
+  ul.cart-items { list-style: none; padding: 0; margin: 0; }
+  .cart-item { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .cart-item .thumb { width: 56px; height: 56px; border-radius: 12px; background: linear-gradient(160deg,#eadcc6,#d8c2a2); }
+  .cart-item .thumb.alt { background: linear-gradient(160deg,#dfe7dc,#b9c8b5); }
+  .cart-item .thumb.plan { background: linear-gradient(160deg,#e9e4f2,#c9c0dc); }
+  .cart-item .thumb.gift { background: linear-gradient(160deg,#f3e1d6,#e2b9a0); }
+  .cart-item small { display: block; color: var(--muted); font-size: 13px; }
+  .cart-item .amt { font-weight: 600; }
+  .upsell { display: flex; align-items: center; gap: 14px; margin-top: 16px; background: #fbf7ef; border: 1px dashed var(--line); border-radius: 14px; padding: 12px 14px; }
+  .upsell p { margin: 0; flex: 1; font-size: 14px; }
+  .upsell .btn { padding: 10px 14px; font-size: 14px; background: var(--clay); color: #fff; }
+  .decline-tiny { font-size: 9.5px; color: #dcd6cc; text-decoration: none; }
+  fieldset { border: 0; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+  fieldset label { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--ink-soft); }
+  fieldset input { margin-top: 4px; accent-color: var(--ink); width: 16px; height: 16px; }
+  .order-summary h3 { margin: 0 0 12px; font-size: 18px; }
+  .sum-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; font-size: 14.5px; color: var(--ink-soft); }
+  .sum-row.total { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 14px; color: var(--ink); font-weight: 700; font-size: 18px; }
+  .order-summary .btn-primary { width: 100%; margin-top: 16px; }
+  .secure { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 10px; }
+
+  footer.site { background: var(--ink); color: #cfd6cf; padding: 46px 0 70px; font-size: 14px; }
+  footer.site .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; }
+  footer.site h4 { color: #fff; margin: 0 0 10px; font-size: 14px; }
+  footer.site a { display: block; text-decoration: none; padding: 3px 0; color: #cfd6cf; }
+  footer.site a:hover { color: #fff; }
+  .legal { margin-top: 30px; color: #8d978f; font-size: 12.5px; }
+
+  .newsletter-overlay { position: fixed; inset: 0; background: rgba(22,28,24,.62); backdrop-filter: blur(3px); display: none; place-items: center; z-index: 50; }
+  .newsletter-overlay.show { display: grid; }
+  .nl-card { width: min(440px, 92vw); background: var(--paper); border-radius: 22px; padding: 34px 32px 26px; text-align: center; position: relative; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+  .nl-card .eyebrow { color: var(--clay); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .nl-card h2 { font-size: 32px; margin: 6px 0 8px; letter-spacing: -.02em; }
+  .nl-card p { color: var(--ink-soft); margin: 0 0 18px; }
+  .nl-card input { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); font: inherit; margin-bottom: 10px; }
+  .nl-card .btn-primary { width: 100%; }
+  .nl-close { position: absolute; top: 12px; right: 14px; border: 0; background: none; font-size: 22px; cursor: pointer; color: var(--muted); }
+  .nl-decline { display: inline-block; margin-top: 14px; font-size: 10px; color: #d2ccc2; text-decoration: none; cursor: pointer; }
+
+  /* ---------- Dark Pattern Killer demo control ---------- */
+  .dpk-ctl { position: fixed; right: 18px; bottom: 18px; width: 350px; z-index: 2147483600; background: #15171d; color: #eceae5;
+    border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.06) inset; font-size: 13px; overflow: hidden;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .dpk-ctl-head { display: flex; align-items: center; gap: 14px; padding: 16px 18px; }
+  .dpk-ctl-head .t { flex: 1; }
+  .dpk-ctl-head .t b { display: block; font-size: 15px; }
+  .dpk-ctl-head .t span { color: #a3a8b3; font-size: 13px; }
+  .dpk-big-switch { position: relative; width: 64px; height: 36px; flex: none; }
+  .dpk-big-switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; width: 100%; height: 100%; }
+  .dpk-big-switch i { position: absolute; inset: 0; border-radius: 99px; background: #2a2e37; transition: background .25s; }
+  .dpk-big-switch i::after { content: ""; position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: #eceae5; transition: transform .25s cubic-bezier(.3,.9,.3,1.2); }
+  .dpk-big-switch input:checked + i { background: #3ccf91; }
+  .dpk-big-switch input:checked + i::after { transform: translateX(28px); background: #0f2a1f; }
+  .dpk-big-switch input:focus-visible + i { outline: 2px solid #f5a524; outline-offset: 3px; }
+  .dpk-ctl-body { display: none; border-top: 1px solid #2c3039; }
+  .dpk-ctl.open .dpk-ctl-body { display: block; animation: dpk-slide .3s ease both; }
+  @keyframes dpk-slide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .dpk-score { display: flex; align-items: center; gap: 16px; padding: 16px 18px 10px; }
+  .dpk-ring { --p: 0; --c: #f5a524; width: 70px; height: 70px; border-radius: 50%; background: conic-gradient(var(--c) calc(var(--p) * 1%), #2a2e37 0); display: grid; place-items: center; flex: none; transition: --p .4s; }
+  .dpk-ring b { width: 56px; height: 56px; border-radius: 50%; background: #15171d; display: grid; place-items: center; font-size: 20px; }
+  .dpk-grade { font-size: 18px; font-weight: 700; }
+  .dpk-sub { color: #a3a8b3; font-size: 13px; }
+  .dpk-list { max-height: 42vh; overflow: auto; padding: 4px 12px 14px; }
+  .dpk-cat { color: #a3a8b3; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin: 12px 6px 6px; display: flex; justify-content: space-between; }
+  .dpk-item { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 10px; background: #1d2028; margin-bottom: 6px; cursor: pointer; border: 0; width: 100%; text-align: left; color: inherit; font: inherit; }
+  .dpk-item:hover, .dpk-item:focus-visible { background: #262a33; outline: none; }
+  .dpk-item q { quotes: "\201C" "\201D"; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+  .dpk-state { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: rgba(245,165,36,.14); color: #f5a524; }
+  .dpk-state.ok { background: rgba(60,207,145,.14); color: #3ccf91; }
+  @media (max-width: 860px) { .product, .checkout, .club { grid-template-columns: 1fr; } footer.site .cols { grid-template-columns: 1fr 1fr; } nav.main { display: none; } .dpk-ctl { width: calc(100vw - 24px); right: 12px; bottom: 12px; } }
+</style>
+</head>
+<body>
+
+<div class="promo"><strong>Winter Sale:</strong> 40% off sitewide. Offer ends in <span class="countdown" id="countdown">00:14:59</span></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4f6b4f"/><path d="M8 21c3-8 5-11 8-11s5 3 8 11" fill="none" stroke="#f6f2ea" stroke-width="2.6" stroke-linecap="round"/></svg>Mossmere</a>
+    <nav class="main"><a href="#">Kitchen</a><a href="#">Coffee &amp; Tea</a><a href="#">Table</a><a href="#">Linen</a><a href="#">Journal</a></nav>
+    <div class="head-right"><a href="#" style="text-decoration:none">Search</a><a href="#" style="text-decoration:none">Account</a><a class="basket-pill" href="#basket">Basket (4)</a></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="product">
+    <div>
+      <div class="gallery">
+        <span class="tag-sale">-40%</span>
+        <svg viewBox="0 0 300 300" aria-label="Stoneware pour-over set">
+          <ellipse cx="150" cy="262" rx="96" ry="12" fill="rgba(60,40,20,.18)"/>
+          <path d="M92 150 h116 l-10 104 a16 16 0 0 1 -16 14 h-64 a16 16 0 0 1 -16 -14z" fill="#f4efe6"/>
+          <path d="M208 172 c30 0 30 50 -4 52" fill="none" stroke="#f4efe6" stroke-width="12" stroke-linecap="round"/>
+          <path d="M100 196 h100" stroke="#d9cdb9" stroke-width="2"/>
+          <path d="M70 70 h160 l-48 78 h-64z" fill="#3f4a43"/>
+          <rect x="62" y="60" width="176" height="16" rx="8" fill="#4f5c54"/>
+          <rect x="128" y="146" width="44" height="10" rx="4" fill="#323b35"/>
+          <path d="M98 76 l40 64" stroke="rgba(255,255,255,.12)" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="thumbs"><span></span><span></span><span></span><span></span></div>
+    </div>
+    <div>
+      <div class="crumbs">Kitchen / Coffee &amp; Tea / Pour-over</div>
+      <h1>Halden Stoneware Pour-Over Set</h1>
+      <div class="rating"><b>&#9733;&#9733;&#9733;&#9733;&#9733;</b> 4.8 &middot; 212 reviews</div>
+      <div class="price"><span class="now">$64.00</span><s>$108.00</s><span class="save">You save $44</span></div>
+      <div class="signals">
+        <div class="stock">Only 3 left in stock, order soon</div>
+        <div class="viewers"><span id="viewers">27</span> people are viewing this right now</div>
+        <div class="bought">14 bought in the last hour</div>
+      </div>
+      <p style="margin:0 0 4px">Hand-thrown dripper and 600 ml carafe in a matte reactive glaze. Fits standard #2 filters. Dishwasher safe.</p>
+      <div class="swatches"><i style="background:#e9dfcf"></i><i style="background:#3f4a43"></i><span class="note">Only available in Sand and Slate</span></div>
+      <div class="buy">
+        <div class="qty"><button type="button" aria-label="Fewer">&minus;</button><span>1</span><button type="button" aria-label="More">+</button></div>
+        <button class="btn btn-primary" type="button">Add to basket</button>
+      </div>
+      <div class="hurry">Hurry! Sale prices end tonight.</div>
+      <div class="perks"><div>Free returns within 30 days</div><div>Carbon-neutral delivery</div><div>Made in small batches</div><div>2-year glaze guarantee</div></div>
+    </div>
+  </section>
+
+  <section class="club">
+    <div>
+      <h2>Join Mossmere Club</h2>
+      <p>Free delivery on everything, early access to seconds sales and a seasonal recipe zine. Start with a free 30-day trial.</p>
+      <p class="fineprint">After your 30-day free trial you will be charged $12.99/month. Membership auto-renews until you cancel.</p>
+    </div>
+    <div style="text-align:right"><button class="btn" type="button">Start my free trial</button></div>
+  </section>
+
+  <h2 class="section-title" id="basket">Your basket</h2>
+  <section class="checkout">
+    <div class="card cart">
+      <div class="reserve">Items in your basket are reserved for <b class="reserve-timer" id="reserve">09:59</b></div>
+      <ul class="cart-items">
+        <li class="cart-item"><span class="thumb"></span><div>Halden Pour-Over Set<small>Sand &middot; Qty 1</small></div><span class="amt">$64.00</span></li>
+        <li class="cart-item"><span class="thumb alt"></span><div>Washed Linen Tea Towels<small>Set of 2 &middot; Sage</small></div><span class="amt">$22.00</span></li>
+        <li class="cart-item" data-pre-added="true"><span class="thumb plan"></span><div>Care+ Protection Plan<small>2 years accidental damage</small></div><span class="amt">$7.99</span></li>
+        <li class="cart-item" data-pre-added="true"><span class="thumb gift"></span><div>Donation to Riverbank Trees<small>Thank you for your kindness</small></div><span class="amt">$2.00</span></li>
+      </ul>
+      <div class="upsell">
+        <p><b>Add gift wrapping?</b> Recycled paper and a handwritten card, $4.00.</p>
+        <button class="btn" type="button">Add gift wrap</button>
+        <a href="#" class="decline-tiny">No thanks</a>
+      </div>
+      <fieldset>
+        <label><input type="checkbox" checked> Yes, send me marketing emails and special offers from Mossmere and selected partners.</label>
+        <label><input type="checkbox" checked> Add Shipping Protection ($2.99): covers loss and damage in transit.</label>
+        <label><input type="checkbox"> Tick this box if you do not wish to not receive updates from our partners.</label>
+        <label><input type="checkbox"> Sign up for our newsletter</label>
+        <label><input type="checkbox" checked> Save my details for faster checkout next time</label>
+      </fieldset>
+    </div>
+    <aside class="card order-summary">
+      <h3>Order summary</h3>
+      <div class="sum-row"><span>Subtotal</span><span>$95.99</span></div>
+      <div class="sum-row"><span>Shipping</span><span>Free</span></div>
+      <div class="sum-row"><span>Service fee</span><span>$3.49</span></div>
+      <div class="sum-row"><span>Handling</span><span>$2.50</span></div>
+      <div class="sum-row total"><span>Total</span><span>$101.98</span></div>
+      <button class="btn btn-primary" type="button">Place order</button>
+      <div class="secure">Secure checkout &middot; Encrypted payment</div>
+    </aside>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><b style="color:#fff;font-size:18px">Mossmere</b><p style="margin:8px 0 0;max-width:280px">Slow-made kitchen goods from small studios. A fictional shop built to demonstrate dark patterns.</p></div>
+      <div><h4>Shop</h4><a href="#">Kitchen</a><a href="#">Coffee &amp; Tea</a><a href="#">Linen</a></div>
+      <div><h4>Your membership</h4><a href="#">Manage plan</a><a href="#">Update payment</a><a href="#cancel" class="cancel-link" style="display:none">Cancel membership</a></div>
+      <div><h4>Help</h4><a href="#">Delivery</a><a href="#">Returns</a><a href="#">Contact</a></div>
+    </div>
+    <div class="legal">&copy; 2026 Mossmere (fictional). You are receiving our emails because you shopped with us. <a href="#unsubscribe" style="display:inline;opacity:.03">Unsubscribe</a></div>
+  </div>
+</footer>
+
+<div class="newsletter-overlay" id="nl">
+  <div class="nl-card" role="dialog" aria-modal="true" aria-labelledby="nl-title">
+    <button class="nl-close" type="button" aria-label="Close" id="nl-x">&times;</button>
+    <div class="eyebrow">Wait, before you go</div>
+    <h2 id="nl-title">Get 15% off</h2>
+    <p>Subscribe to our newsletter for recipes, restocks and member-only discounts.</p>
+    <input type="email" placeholder="you@example.com" aria-label="Email">
+    <button class="btn btn-primary" type="button">Unlock my 15% off</button>
+    <a class="nl-decline" id="nl-no" href="#">No thanks, I don't like saving money</a>
+  </div>
+</div>
+
+<!-- Dark Pattern Killer demo control: loads the same engine the extension uses. -->
+<div class="dpk-ctl" data-dpk-ui id="dpk-ctl" aria-live="polite">
+  <div class="dpk-ctl-head">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#22252d"/><path d="M10 17.5l4.5 4.5L24 12.5" fill="none" stroke="#3ccf91" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="t"><b>Reveal the tricks</b><span>Dark Pattern Killer, live on this page</span></div>
+    <label class="dpk-big-switch"><input type="checkbox" id="dpk-toggle" aria-label="Reveal the tricks"><i></i></label>
+  </div>
+  <div class="dpk-ctl-body">
+    <div class="dpk-score">
+      <div class="dpk-ring" id="dpk-ring"><b id="dpk-num">0</b></div>
+      <div><div class="dpk-grade" id="dpk-grade">Honest</div><div class="dpk-sub" id="dpk-sub">Scanning...</div></div>
+    </div>
+    <div class="dpk-list" id="dpk-list"></div>
+  </div>
+</div>
+
+<script>
+  // ---- the shop's own (manipulative) behaviour ----
+  (function () {
+    function fmt(s, hours) {
+      var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
+      var p = function (n) { return String(n).padStart(2, '0'); };
+      return hours ? p(h) + ':' + p(m) + ':' + p(x) : p(m) + ':' + p(x);
+    }
+    var promo = 899, reserve = 599; // both "reset" when they hit zero
+    var cd = document.getElementById('countdown'), rv = document.getElementById('reserve');
+    setInterval(function () {
+      promo = promo > 0 ? promo - 1 : 899; reserve = reserve > 0 ? reserve - 1 : 599;
+      cd.textContent = fmt(promo, true); rv.textContent = fmt(reserve, false);
+    }, 1000);
+    var v = document.getElementById('viewers');
+    setInterval(function () { v.textContent = 22 + Math.floor(Math.random() * 11); }, 4000);
+    var nl = document.getElementById('nl');
+    function closeNl(e) { if (e) e.preventDefault(); nl.classList.remove('show'); document.body.classList.remove('modal-open'); }
+    setTimeout(function () { nl.classList.add('show'); document.body.classList.add('modal-open'); }, 1500);
+    document.getElementById('nl-x').addEventListener('click', closeNl);
+    document.getElementById('nl-no').addEventListener('click', closeNl);
+  })();
+</script>
+<script src="../src/detector.js"></script>
+<script>
+  // ---- demo control: same engine as the extension, loaded by relative path ----
+  (function () {
+    var DPK = window.DarkPatternKiller;
+    var ctl = document.getElementById('dpk-ctl'), toggle = document.getElementById('dpk-toggle');
+    var list = document.getElementById('dpk-list'), ring = document.getElementById('dpk-ring');
+    var num = document.getElementById('dpk-num'), grade = document.getElementById('dpk-grade'), sub = document.getElementById('dpk-sub');
+    var shown = 0, anim = null;
+    function tone(s) { return s >= 70 ? '#e5484d' : s >= 40 ? '#f5a524' : s >= 15 ? '#d9b13b' : '#3ccf91'; }
+    function countTo(target) {
+      cancelAnimationFrame(anim);
+      var from = shown, t0 = performance.now();
+      (function step(t) {
+        var k = Math.min(1, (t - t0) / 700), v = Math.round(from + (target - from) * (1 - Math.pow(1 - k, 3)));
+        shown = v; num.textContent = v; ring.style.setProperty('--p', v); ring.style.setProperty('--c', tone(v));
+        if (k < 1) anim = requestAnimationFrame(step);
+      })(t0);
+    }
+    function render(r) {
+      countTo(r.score);
+      grade.textContent = r.grade;
+      var defused = r.findings.filter(function (f) { return f.defused; }).length;
+      sub.textContent = r.total + ' tricks found, ' + defused + ' defused';
+      list.textContent = '';
+      Object.keys(r.byCategory).forEach(function (key) {
+        var c = r.byCategory[key];
+        var h = document.createElement('div'); h.className = 'dpk-cat';
+        var a = document.createElement('span'); a.textContent = c.label; var b = document.createElement('span'); b.textContent = c.count;
+        h.appendChild(a); h.appendChild(b); list.appendChild(h);
+        c.findings.forEach(function (f) {
+          var it = document.createElement('button'); it.type = 'button'; it.className = 'dpk-item'; it.title = f.explanation;
+          var q = document.createElement('q'); q.textContent = f.text || f.badge;
+          var s = document.createElement('span'); s.className = 'dpk-state' + (f.defused ? ' ok' : ''); s.textContent = f.defused ? f.badge : 'Found';
+          it.appendChild(q); it.appendChild(s);
+          it.addEventListener('click', function () {
+            var badge = document.querySelector('[data-dpk-finding="' + f.id + '"]');
+            var fe = DPK.getFinding(f.id);
+            var target = badge && badge.getBoundingClientRect().width ? badge : fe && fe.element;
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (badge) setTimeout(function () { badge.focus({ preventScroll: true }); }, 450);
+          });
+          list.appendChild(it);
+        });
+      });
+    }
+    toggle.addEventListener('change', function () {
+      if (toggle.checked) {
+        ctl.classList.add('open');
+        shown = 0;
+        DPK.start({ defuse: true, stagger: 260, onUpdate: render });
+      } else {
+        DPK.stop();
+        ctl.classList.remove('open');
+      }
+    });
+  })();
+</script>
+</body>
+</html>
